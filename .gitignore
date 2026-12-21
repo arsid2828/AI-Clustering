@@ -152,7 +152,7 @@ activemq-data/
 # Environments
 .env
 .envrc
-.venv
+.venv/
 env/
 venv/
 ENV/
@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local dataset, cache, and private course materials
+/data/
+/references/
+
+# Temporary files and large intermediate results
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+~$*.docx
+/results/*.memmap
+/results/*.partial
