@@ -1,0 +1,83 @@
+{
+  "dataset": {
+    "name": "MNIST_784",
+    "openml_id": 554,
+    "pixel_scaling": "[0, 1]"
+  },
+  "configuration": {
+    "name": "final-5000-seed42",
+    "subset_size": 5000,
+    "sample_seed": 42,
+    "model_seeds": [
+      42
+    ],
+    "dimensions": [
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200
+    ],
+    "clusters": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "sigma_multipliers": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "neighbors": 15,
+    "threads": 1
+  },
+  "settings": {
+    "kmeans": {
+      "n_init": 10,
+      "max_iter": 300
+    },
+    "gmm": {
+      "n_init": 5,
+      "max_iter": 300,
+      "tol": 0.0001,
+      "min_variance": 1e-06
+    },
+    "normalized_cut": {
+      "eigen_solver": "arpack",
+      "assign_labels": "cluster_qr"
+    },
+    "pca": {
+      "svd_solver": "full",
+      "whiten": false
+    },
+    "rbf_kernel_pca": {
+      "eigen_solver": "arpack",
+      "seed": 42
+    }
+  },
+  "nmi_average_method": "arithmetic",
+  "median_pair_count": 4096,
+  "median_distance": 10.20073465484559,
+  "median_distance_seconds": 0.017641099999764265,
+  "run_count": 924,
+  "elapsed_before_export_seconds": 2810.3905401,
+  "created_utc": "2026-12-22T18:07:57.591193+00:00",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "threadpoolctl": "3.6.0"
+  }
+}

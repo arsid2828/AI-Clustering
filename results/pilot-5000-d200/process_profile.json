@@ -1,0 +1,7 @@
+{
+  "scope": "Whole Python process, including MNIST loading and result export",
+  "api": "Windows GetProcessMemoryInfo",
+  "peak_working_set_bytes": 1045180416,
+  "peak_commit_bytes": 1774039040,
+  "wall_seconds_including_export": 197.08170459999974
+}
