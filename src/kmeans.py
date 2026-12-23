@@ -1,3 +1,4 @@
+#kmeans implementation from scratch
 
 from dataclasses import dataclass
 from time import perf_counter
@@ -29,14 +30,12 @@ def _initial_centroids(
 
     for cluster in range(k):
         if cluster:
-            #Sample in proportion to the squared distance to the closest seed
             total = closest.sum()
             if not np.isfinite(total):
                 raise ValueError("Squared distances overflowed. Rescale the features.")
             if total > 0:
                 index = rng.choice(len(features), p=closest / total)
             else:
-                #All distinct locations are covered, so choose an unused row
                 index = rng.choice(np.flatnonzero(available))
         centroids[cluster] = features[index]
         available[index] = False
@@ -82,7 +81,6 @@ def fit_kmeans(
         centroids = _initial_centroids(features, k, rng)
         previous = None
         for iteration in range(1, max_iter + 1):
-            #Minimise the distortion for fixed centroids, retaining previous labels on ties
             for cluster, centroid in enumerate(centroids):
                 distances[:, cluster] = _squared_distances(features, centroid)
             labels = distances.argmin(axis=1)
@@ -91,7 +89,6 @@ def fit_kmeans(
                 tied = distances[rows, previous] == residuals
                 labels[tied] = previous[tied]
 
-            #Give each empty cluster a distant point from a cluster that can spare it
             counts = np.bincount(labels, minlength=k)
             for empty in np.flatnonzero(counts == 0):
                 donor = np.argmax(np.where(counts[labels] > 1, residuals, -np.inf))
@@ -99,7 +96,6 @@ def fit_kmeans(
                 labels[donor] = empty
                 counts[empty] = 1
 
-            #Minimise the distortion for fixed labels by taking each cluster mean
             centroids = np.zeros_like(centroids)
             np.add.at(centroids, labels, features)
             centroids /= counts[:, None]
